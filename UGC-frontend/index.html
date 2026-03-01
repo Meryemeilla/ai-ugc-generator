@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UGC AI Ads | AI-Generated UGC Product Visuals</title>
+    <meta name="description"
+        content="Generate realistic UGC-style product visuals from text descriptions. Powered by n8n, ComfyUI, and Local AI.">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header class="container hero">
+            <!-- Faded UGC Product Thumbnails -->
+            <div class="hero-decoration decor-tl"
+                style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80')">
+            </div>
+            <div class="hero-decoration decor-tr"
+                style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80')">
+            </div>
+            <div class="hero-decoration decor-bl"
+                style="background-image: url('https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=300&q=80')">
+            </div>
+            <div class="hero-decoration decor-br"
+                style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80')">
+            </div>
+
+            <div class="hero-content fade-in">
+                <div class="badge">Powered by n8n • ComfyUI • Local AI Generation</div>
+                <h1>Create High-Converting AI <br>UGC Product Visuals in Seconds</h1>
+                <p class="hero-subtitle">Describe your product. Our AI turns it into scroll-stopping content.</p>
+
+                <div class="hero-actions">
+                    <a href="#builder" class="btn btn-primary">Start Creating Free</a>
+                    <a href="#examples" class="btn btn-secondary">View Examples</a>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item"><span>✔</span> Instant AI Rendering</div>
+                    <div class="stat-item"><span>✔</span> UGC-Optimized Style</div>
+                    <div class="stat-item"><span>✔</span> Unlimited Concept Variations</div>
+                </div>
+
+                <div
+                    style="margin-top: 4rem; font-size: 0.8rem; color: var(--text-secondary); animation: float 3s ease-in-out infinite;">
+                    Scroll to Build Your Ad<br>
+                    <span style="font-size: 1.5rem">↓</span>
+                </div>
+            </div>
+        </header>
+
+        <section id="examples" class="container">
+            <h2 class="section-title">See What's Possible</h2>
+            <div class="examples-grid">
+                <!-- Example 1: Skincare -->
+                <article class="glass-card example-card">
+                    <span class="card-category">Skincare</span>
+                    <div class="card-visual"
+                        style="background-image: url('https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=80'); background-size: cover;">
+                        <span class="ctr-badge" style="position: absolute; top: 1rem; right: 1rem;">High
+                            Engagement</span>
+                    </div>
+                    <h3 class="card-title">Minimalist Serum</h3>
+                    <p class="card-description">Realistic marble background with natural morning sunlight.</p>
+                </article>
+
+                <!-- Example 2: Tech -->
+                <article class="glass-card example-card" style="animation-delay: 0.1s">
+                    <span class="card-category">Tech</span>
+                    <div class="card-visual"
+                        style="background-image: url('https://images.unsplash.com/photo-1546868892-452c938c5f6c?auto=format&fit=crop&w=400&q=80'); background-size: cover;">
+                        <span class="ctr-badge" style="position: absolute; top: 1rem; right: 1rem;">Trending
+                            Concept</span>
+                    </div>
+                    <h3 class="card-title">Wireless Earbuds</h3>
+                    <p class="card-description">Urban street setting, handheld focus on product design.</p>
+                </article>
+
+                <!-- Example 3: Fashion -->
+                <article class="glass-card example-card" style="animation-delay: 0.2s">
+                    <span class="card-category">Fashion</span>
+                    <div class="card-visual"
+                        style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80'); background-size: cover;">
+                        <span class="ctr-badge" style="position: absolute; top: 1rem; right: 1rem;">Top Performer</span>
+                    </div>
+                    <h3 class="card-title">Luxury Watch</h3>
+                    <p class="card-description">Classic car interior, lifestyle shot with premium feel.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="builder" class="container builder-section">
+            <div class="glass-card builder-card-centered">
+                <div id="form-container">
+                    <h2 style="margin-bottom: 2rem; text-align: center;">Build Your UGC Visual</h2>
+
+                    <div class="form-group">
+                        <label>Ad Description</label>
+                        <textarea id="ad-prompt" rows="5"
+                            placeholder="Describe your product, environment, and mood (e.g. luxury skincare serum on a marble bathroom counter, minimalist aesthetic). Avoid mentioning lighting or camera details."></textarea>
+                        <p class="helper-text">We automatically apply UGC-style camera and lighting optimization.</p>
+                    </div>
+
+                    <div class="form-group"
+                        style="display: flex; flex-direction: column; align-items: center; margin-top: 2rem;">
+                        <label style="margin-bottom: 1rem;">Ad Type</label>
+                        <div class="toggle-group" id="ad-type-toggle">
+                            <div class="toggle-option active" data-value="image">Image</div>
+                            <div class="toggle-option disabled" data-value="video">Video (Soon)</div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-generate" id="generate-btn" style="margin-top: 2rem;">
+                        <span class="btn-text">Generate Visual</span>
+                        <div class="loader" id="btn-loader"></div>
+                    </button>
+                </div>
+
+                <div id="success-container" class="success-state hidden">
+                    <div class="success-icon">✨</div>
+                    <h2 class="success-title">Your AI-generated UGC concept is ready.</h2>
+                    <p class="success-subtext" id="success-message">Our AI has crafted a high-converting visual based on
+                        your description.</p>
+
+                    <div id="video-result-container" class="preview-area" style="margin-bottom: 2.5rem;">
+                        <div class="preview-loading" id="preview-shimmer"></div>
+                        <img id="generated-preview" src="" alt="AI Generated UGC"
+                            style="display: none; width: 100%; height: 100%; object-fit: cover;">
+                        <p id="preview-status" style="position: absolute; color: var(--text-secondary);">Your AI UGC
+                            visual is being generated...</p>
+                    </div>
+
+                    <button class="btn btn-secondary" id="reset-btn">Generate Another</button>
+                </div>
+            </div>
+        </section>
+
+        <footer
+            style="text-align: center; padding: 4rem; color: var(--text-secondary); font-size: 0.9rem; border-top: 1px solid var(--glass-border)">
+            &copy; 2026 UGC AI Studio. Powered by ComfyUI & n8n.
+        </footer>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>

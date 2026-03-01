@@ -1,0 +1,16 @@
+services:
+  comfyui:
+    image: ghcr.io/ai-dock/comfyui:latest
+    ports:
+      - "8188:8188"
+      - "1111:1111"
+    environment:
+      - CUDA_VISIBLE_DEVICES=-1
+      - ACCELERATOR=cpu
+      - COMFYUI_ARGS=--cpu
+      - WEB_USER=admin
+      - WEB_PASSWORD=admin
+      - WEB_ENABLE_AUTH=false
+    volumes:
+      - ./models:/opt/ComfyUI/models
+      - ./outputs:/opt/ComfyUI/output
